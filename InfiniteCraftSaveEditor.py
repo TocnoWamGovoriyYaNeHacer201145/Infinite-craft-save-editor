@@ -23,8 +23,10 @@ class InfiniteCraftSave:
         )
 
     def remove_item(self, name):
-        ...
-        #TODO
+        for item in self.content["items"]:
+            if item["text"] == name:
+                index = self.content["items"].index(item)
+                del self.content["items"][index]
 
     def add_screen_item(self, coords, id=None):
         x, y = coords
@@ -35,7 +37,6 @@ class InfiniteCraftSave:
             "x": x,
             "y": y
         })
-        print(self.content)
 
     def save_to(self, filename):
         with open(filename, 'w') as f:
